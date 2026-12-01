@@ -69,15 +69,29 @@ export function DiagnosisClient() {
               aria-describedby="diagnosis-input-help"
               className="w-full min-h-48 resize-y rounded-lg border border-border bg-card px-3 py-2 text-[14px] leading-6 text-ink placeholder:text-muted focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
-            <p
-              id="diagnosis-input-help"
-              role={error ? 'alert' : undefined}
-              className={`text-[12px] leading-4 ${
-                error ? 'text-status-error' : 'text-muted'
-              }`}
-            >
-              {error ?? '앞뒤 공백은 제거하고 빈 줄은 무시합니다. 중복된 줄은 각각 1건으로 셉니다.'}
-            </p>
+            {error ? (
+              <p
+                id="diagnosis-input-help"
+                role="alert"
+                className="flex items-center gap-1 text-[12px] leading-4 text-ink"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-status-error-bg border border-status-error-border text-status-error text-[11px] font-semibold shrink-0"
+                >
+                  !
+                </span>
+                <span>{error}</span>
+              </p>
+            ) : (
+              <p
+                id="diagnosis-input-help"
+                className="text-[12px] leading-4 text-muted"
+              >
+                앞뒤 공백은 제거하고 빈 줄은 무시합니다. 중복된 줄은 각각 1건으로
+                셉니다.
+              </p>
+            )}
             <div className="flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
