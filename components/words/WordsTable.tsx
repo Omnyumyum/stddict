@@ -4,6 +4,7 @@ interface WordsTableProps {
   words: StdWord[];
   emptyMessage: string;
   onEdit: (word: StdWord) => void;
+  onDelete: (word: StdWord) => void;
 }
 
 const ROW_ACTION_CLASS =
@@ -13,7 +14,12 @@ const TH_CLASS =
   'h-9 px-3 bg-surface border-b border-border text-[12px] leading-4 font-normal text-muted whitespace-nowrap';
 const TD_CLASS = 'h-10 px-3 py-1 border-b border-border align-middle';
 
-export function WordsTable({ words, emptyMessage, onEdit }: WordsTableProps) {
+export function WordsTable({
+  words,
+  emptyMessage,
+  onEdit,
+  onDelete,
+}: WordsTableProps) {
   return (
     <div className="bg-card border border-border rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
@@ -112,6 +118,14 @@ export function WordsTable({ words, emptyMessage, onEdit }: WordsTableProps) {
                         className={ROW_ACTION_CLASS}
                       >
                         수정
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onDelete(word)}
+                        aria-label={`${word.name} 삭제`}
+                        className={ROW_ACTION_CLASS}
+                      >
+                        삭제
                       </button>
                     </span>
                   </td>

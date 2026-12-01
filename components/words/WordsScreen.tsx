@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { useWords } from '@/lib/store';
+import { useTerms, useWords } from '@/lib/store';
+import { DeleteWordDialog } from './DeleteWordDialog';
 import { PRIMARY_BUTTON_CLASS } from './Modal';
 import { WordFormModal, type WordFormValues } from './WordFormModal';
 import { WordsTable } from './WordsTable';
@@ -9,10 +10,12 @@ import { WordsTable } from './WordsTable';
 type ModalState =
   | { kind: 'add'; initialName: string }
   | { kind: 'edit'; wordId: string }
+  | { kind: 'delete'; wordId: string }
   | null;
 
 export function WordsScreen() {
-  const { words, add, update } = useWords();
+  const { words, add, update, remove } = useWords();
+  const { terms } = useTerms();
   const [query, setQuery] = useState('');
   const [classOnly, setClassOnly] = useState(false);
   const [modal, setModal] = useState<ModalState>(null);
@@ -24,6 +27,22 @@ export function WordsScreen() {
     modal?.kind === 'edit'
       ? words.find((word) => word.id === modal.wordId)
       : undefined;
+
+  const deletingWord =
+    modal?.kind === 'delete'
+      ? words.find((word) => word.id === modal.wordId)
+      : undefined;
+  const deletingUsage = deletingWord
+    ? terms.filter((term) => term.wordIds.includes(deletingWord.id))
+    : [];
+
+  const handleDelete = () => {
+    // 표준용어가 쓰고 있는 단어는 어떤 경로로도 삭제하지 않는다.
+    if (!deletingWord || deletingUsage.length > 0) return;
+    remove(deletingWord.id);
+    setNotice(`'${deletingWord.name}' 단어를 삭제했습니다.`);
+    closeModal();
+  };
 
   const handleSubmit = (values: WordFormValues) => {
     if (modal?.kind === 'edit') {
@@ -152,6 +171,7 @@ export function WordsScreen() {
             : '조건에 맞는 단어가 없습니다.'
         }
         onEdit={(word) => setModal({ kind: 'edit', wordId: word.id })}
+        onDelete={(word) => setModal({ kind: 'delete', wordId: word.id })}
       />
 
       {modal?.kind === 'add' ? (
@@ -169,6 +189,15 @@ export function WordsScreen() {
           editing={editingWord}
           words={words}
           onSubmit={handleSubmit}
+          onClose={closeModal}
+        />
+      ) : null}
+
+      {modal?.kind === 'delete' && deletingWord ? (
+        <DeleteWordDialog
+          word={deletingWord}
+          usingTerms={deletingUsage}
+          onConfirm={handleDelete}
           onClose={closeModal}
         />
       ) : null}
