@@ -1,13 +1,40 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useWords } from '@/lib/store';
+import { PRIMARY_BUTTON_CLASS } from './Modal';
+import { WordFormModal, type WordFormValues } from './WordFormModal';
 import { WordsTable } from './WordsTable';
 
+type ModalState =
+  | { kind: 'add'; initialName: string }
+  | { kind: 'edit'; wordId: string }
+  | null;
+
 export function WordsScreen() {
-  const { words } = useWords();
+  const { words, add, update } = useWords();
   const [query, setQuery] = useState('');
   const [classOnly, setClassOnly] = useState(false);
+  const [modal, setModal] = useState<ModalState>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const closeModal = useCallback(() => setModal(null), []);
+
+  const editingWord =
+    modal?.kind === 'edit'
+      ? words.find((word) => word.id === modal.wordId)
+      : undefined;
+
+  const handleSubmit = (values: WordFormValues) => {
+    if (modal?.kind === 'edit') {
+      update(modal.wordId, values);
+      setNotice(`'${values.name}' 단어를 수정했습니다.`);
+    } else {
+      add(values);
+      setNotice(`'${values.name}' 단어를 등록했습니다.`);
+    }
+    closeModal();
+  };
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLowerCase();
@@ -37,7 +64,40 @@ export function WordsScreen() {
             표준단어, 분류어, 금칙어 목록을 조회하고 관리합니다.
           </p>
         </div>
+        <button
+          type="button"
+          onClick={() => setModal({ kind: 'add', initialName: '' })}
+          className={`${PRIMARY_BUTTON_CLASS} shrink-0`}
+        >
+          단어 등록
+        </button>
       </div>
+
+      {notice ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 bg-card border border-border rounded-xl px-4 py-3"
+        >
+          <p className="flex items-center gap-2 min-w-0 text-[14px] leading-5 text-ink">
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-status-pass-bg border border-status-pass-border text-status-pass text-[11px] font-semibold shrink-0"
+            >
+              ✓
+            </span>
+            <span className="break-all">{notice}</span>
+          </p>
+          <div className="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              onClick={() => setNotice(null)}
+              className="inline-flex items-center justify-center min-h-[44px] md:min-h-0 md:h-9 px-3 rounded-lg text-[13px] leading-4 font-medium text-muted hover:text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              닫기
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       <section className="bg-card border border-border rounded-xl p-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex-1 min-w-0 md:max-w-sm">
@@ -91,7 +151,27 @@ export function WordsScreen() {
             ? '등록된 표준단어가 없습니다.'
             : '조건에 맞는 단어가 없습니다.'
         }
+        onEdit={(word) => setModal({ kind: 'edit', wordId: word.id })}
       />
+
+      {modal?.kind === 'add' ? (
+        <WordFormModal
+          initialName={modal.initialName}
+          words={words}
+          onSubmit={handleSubmit}
+          onClose={closeModal}
+        />
+      ) : null}
+
+      {modal?.kind === 'edit' && editingWord ? (
+        <WordFormModal
+          key={editingWord.id}
+          editing={editingWord}
+          words={words}
+          onSubmit={handleSubmit}
+          onClose={closeModal}
+        />
+      ) : null}
     </div>
   );
 }

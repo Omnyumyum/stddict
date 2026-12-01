@@ -3,13 +3,17 @@ import type { StdWord } from '@/lib/types';
 interface WordsTableProps {
   words: StdWord[];
   emptyMessage: string;
+  onEdit: (word: StdWord) => void;
 }
+
+const ROW_ACTION_CLASS =
+  'inline-flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:h-7 px-2 rounded-lg border border-border bg-card hover:bg-surface text-[13px] leading-4 font-medium text-ink transition-colors cursor-pointer whitespace-nowrap';
 
 const TH_CLASS =
   'h-9 px-3 bg-surface border-b border-border text-[12px] leading-4 font-normal text-muted whitespace-nowrap';
 const TD_CLASS = 'h-10 px-3 py-1 border-b border-border align-middle';
 
-export function WordsTable({ words, emptyMessage }: WordsTableProps) {
+export function WordsTable({ words, emptyMessage, onEdit }: WordsTableProps) {
   return (
     <div className="bg-card border border-border rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
@@ -31,13 +35,16 @@ export function WordsTable({ words, emptyMessage }: WordsTableProps) {
               <th scope="col" className={TH_CLASS}>
                 금칙어
               </th>
+              <th scope="col" className={`${TH_CLASS} text-right`}>
+                관리
+              </th>
             </tr>
           </thead>
           <tbody>
             {words.length === 0 ? (
               <tr>
                 <td
-                  colSpan={5}
+                  colSpan={6}
                   className="px-3 py-6 text-center text-[14px] leading-5 text-muted"
                 >
                   {emptyMessage}
@@ -95,6 +102,18 @@ export function WordsTable({ words, emptyMessage }: WordsTableProps) {
                     ) : (
                       <span className="text-muted">-</span>
                     )}
+                  </td>
+                  <td className={`${TD_CLASS} text-right`}>
+                    <span className="inline-flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onEdit(word)}
+                        aria-label={`${word.name} 수정`}
+                        className={ROW_ACTION_CLASS}
+                      >
+                        수정
+                      </button>
+                    </span>
                   </td>
                 </tr>
               ))
