@@ -18,6 +18,8 @@ interface WordFormModalProps {
   /** 신규 등록 시 미리 채울 단어명 (?add=<단어명>) */
   initialName?: string;
   words: StdWord[];
+  /** 수정 대상 단어를 쓰고 있는 표준용어 수 */
+  usingTermCount?: number;
   onSubmit: (values: WordFormValues) => void;
   onClose: () => void;
 }
@@ -74,6 +76,7 @@ export function WordFormModal({
   editing,
   initialName = '',
   words,
+  usingTermCount = 0,
   onSubmit,
   onClose,
 }: WordFormModalProps) {
@@ -158,6 +161,23 @@ export function WordFormModal({
   return (
     <Modal title={editing ? '단어 수정' : '단어 등록'} onClose={onClose}>
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        {editing && usingTermCount > 0 ? (
+          <p
+            role="note"
+            className="flex items-start gap-2 px-3 py-2 rounded-lg bg-surface border border-border text-[13px] leading-5 text-ink"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-4 h-4 mt-0.5 rounded-full bg-status-warning-bg border border-status-warning-border text-status-warning text-[11px] font-semibold shrink-0"
+            >
+              !
+            </span>
+            <span>
+              <span className="tabular-nums">{usingTermCount}</span>개 용어는
+              기존 약어를 유지합니다
+            </span>
+          </p>
+        ) : null}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="단어명" htmlFor={`${formId}-name`} required>
             <input

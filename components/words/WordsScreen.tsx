@@ -60,6 +60,10 @@ export function WordsScreen() {
       ? words.find((word) => word.id === modal.wordId)
       : undefined;
 
+  const editingUsageCount = editingWord
+    ? terms.filter((term) => term.wordIds.includes(editingWord.id)).length
+    : 0;
+
   const deletingWord =
     modal?.kind === 'delete'
       ? words.find((word) => word.id === modal.wordId)
@@ -242,6 +246,7 @@ export function WordsScreen() {
           key={editingWord.id}
           editing={editingWord}
           words={words}
+          usingTermCount={editingUsageCount}
           onSubmit={handleSubmit}
           onClose={closeModal}
         />
