@@ -27,6 +27,7 @@ interface WordFormModalProps {
 const INPUT_CLASS =
   'w-full min-h-[44px] md:min-h-0 md:h-9 px-3 rounded-lg bg-card border border-border text-[14px] leading-5 text-ink placeholder:text-muted outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
 
+const NAME_PATTERN = /^[가-힣]+$/;
 const ABBR_PATTERN = /^[A-Z0-9]+$/;
 
 function ErrorMessage({ id, message }: { id: string; message: string }) {
@@ -100,6 +101,8 @@ export function WordFormModal({
   let nameError: string | null = null;
   if (trimmedName === '') {
     nameError = '단어명을 입력하세요.';
+  } else if (!NAME_PATTERN.test(trimmedName)) {
+    nameError = '단어명은 한글만 쓸 수 있습니다.';
   } else if (others.some((word) => word.name === trimmedName)) {
     nameError = '이미 등록된 단어명입니다.';
   }
@@ -190,13 +193,20 @@ export function WordFormModal({
               autoFocus={!editing && initialName === ''}
               aria-invalid={showNameError}
               aria-describedby={
-                showNameError ? `${formId}-name-error` : undefined
+                showNameError ? `${formId}-name-error` : `${formId}-name-help`
               }
               className={INPUT_CLASS}
             />
             {showNameError && nameError ? (
               <ErrorMessage id={`${formId}-name-error`} message={nameError} />
-            ) : null}
+            ) : (
+              <p
+                id={`${formId}-name-help`}
+                className="text-[12px] leading-4 text-muted"
+              >
+                한글만 입력합니다.
+              </p>
+            )}
           </Field>
 
           <Field label="영문약어" htmlFor={`${formId}-abbr`} required>
