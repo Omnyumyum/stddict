@@ -77,7 +77,7 @@ Multi-Agent 병렬 개발 때 파일 충돌이 없도록 **3개의 독립 모듈
 * **No-Backend & LocalStorage:** 백엔드 서버, DB, 외부 API는 쓰지 않습니다. 모든 데이터는 LocalStorage에 자동 저장되어 새로고침 후에도 유지됩니다.
   * 키: `stddict:words`, `stddict:terms`, `stddict:lastDiagnosis`, `stddict:version`
 * **초기 목업 데이터 내장:** 처음 실행했을 때 빈 화면이 보이지 않도록 샘플 데이터를 불러옵니다. **[샘플 데이터로 초기화]** 버튼도 둡니다.
-  * 표준단어 약 24개(그중 분류어 9개), 표준용어 8개, 진단 예시 컬럼 8줄. 데이터는 부록 A에 있습니다.
+  * 표준단어 61개(그중 분류어 16개), 표준용어 25개, 진단 예시 컬럼 8줄. 데이터는 부록 A에 있습니다.
   * ※ 샘플 단어와 약어는 시연용으로 직접 만든 것이며, 실제 공공데이터 공통표준과 다를 수 있습니다.
 * **PC 우선 반응형 UI:** 표 중심 업무 도구라서 PC(1280px 이상)에 맞추되, 태블릿·모바일(375px 이상)에서도 표가 가로 스크롤되고 화면이 깨지지 않아야 합니다.
 * **기술 스택:** Next.js(App Router) + TypeScript + Tailwind CSS. CI(`ci.yml`)의 lint·tsc·build를 통과해야 합니다.
@@ -172,7 +172,9 @@ export function resetToSeed(): void;
 
 ## 부록 A. 초기 목업 데이터
 
-### A-1. 표준단어 (일반 단어 15개)
+### A-1. 표준단어 (일반 단어 45개)
+
+앞의 15개는 초기 데이터이며, 5-3의 기대 수치가 이 단어들에 맞춰져 있으므로 이름과 약어를 바꾸지 않습니다.
 
 | 단어명 | 약어 | 영문명 | 금칙어 |
 | ----- | ----- | ----- | ----- |
@@ -191,8 +193,38 @@ export function resetToSeed(): void;
 | 시작 | BGNG | Beginning | |
 | 종료 | END | End | |
 | 사업자 | BZMN | Business Man | |
+| 부서 | DEPT | Department | 팀 |
+| 사원 | EMP | Employee | 직원 |
+| 계약 | CTRT | Contract | 약정 |
+| 청구 | DMND | Demand | |
+| 납부 | PAY | Payment | 납입 |
+| 신청 | APLY | Application | |
+| 승인 | APRV | Approval | 컨펌 |
+| 처리 | PRCS | Process | |
+| 담당 | TKCG | Taking Charge | |
+| 기관 | INST | Institution | |
+| 지역 | RGN | Region | |
+| 시설 | FCLT | Facility | |
+| 품목 | ITEM | Item | 아이템 |
+| 재고 | INVNT | Inventory | |
+| 거래 | DLNG | Dealing | 트랜잭션 |
+| 계좌 | ACNT | Account | 통장 |
+| 은행 | BANK | Bank | 뱅크 |
+| 사용자 | USER | User | 유저 |
+| 관리자 | MNGR | Manager | 어드민, 운영자 |
+| 업체 | BZENTY | Business Entity | 벤더 |
+| 접수 | RCPT | Receipt | |
+| 취소 | CNCL | Cancel | 캔슬 |
+| 환불 | RFND | Refund | 리펀드 |
+| 할인 | DSCNT | Discount | 세일 |
+| 발급 | ISSU | Issue | |
+| 만료 | EXPR | Expiry | |
+| 최종 | LAST | Last | 마지막 |
+| 휴대 | MBL | Mobile | 핸드폰, 모바일 |
+| 상태 | STTS | Status | 스테이터스 |
+| 유형 | TYPE | Type | 타입, 종류 |
 
-### A-2. 분류어 (9개, `isClassWord: true`)
+### A-2. 분류어 (16개, `isClassWord: true`)
 
 | 단어명 | 약어 | 기본 타입 | 금칙어 |
 | ----- | ----- | ----- | ----- |
@@ -205,10 +237,19 @@ export function resetToSeed(): void;
 | 금액 | AMT | NUMBER(15) | |
 | 주소 | ADDR | VARCHAR(200) | 어드레스 |
 | 내용 | CN | VARCHAR(4000) | |
+| 수량 | QTY | NUMBER(10) | 개수 |
+| 건수 | CNT | NUMBER(10) | 카운트 |
+| 비율 | RT | NUMBER(5,2) | 퍼센트 |
+| 시각 | TM | CHAR(6) | 타임 |
+| 순번 | SN | NUMBER(10) | 시퀀스, 순서 |
+| 구분 | SE | VARCHAR(10) | 분류 |
+| 비고 | RMRK | VARCHAR(1000) | |
 
-### A-3. 표준용어 (8개)
+### A-3. 표준용어 (25개)
 
-고객번호 `CUST_NO` · 고객명 `CUST_NM` · 주문일자 `ORD_YMD` · 결제금액 `STLM_AMT` · 배송주소 `DLVR_ADDR` · 회원가입일자 `MBR_JOIN_YMD` · 상품코드 `GDS_CD` · 회원탈퇴여부 `MBR_WHDWL_YN`
+초기 8개: 고객번호 `CUST_NO` · 고객명 `CUST_NM` · 주문일자 `ORD_YMD` · 결제금액 `STLM_AMT` · 배송주소 `DLVR_ADDR` · 회원가입일자 `MBR_JOIN_YMD` · 상품코드 `GDS_CD` · 회원탈퇴여부 `MBR_WHDWL_YN`
+
+추가 17개: 부서코드 `DEPT_CD` · 부서명 `DEPT_NM` · 사원번호 `EMP_NO` · 계약일자 `CTRT_YMD` · 계약유형코드 `CTRT_TYPE_CD` · 청구금액 `DMND_AMT` · 납부일자 `PAY_YMD` · 신청일시 `APLY_DT` · 승인여부 `APRV_YN` · 처리상태코드 `PRCS_STTS_CD` · 담당사원번호 `TKCG_EMP_NO` · 계좌번호 `ACNT_NO` · 휴대전화번호 `MBL_TEL_NO` · 재고수량 `INVNT_QTY` · 거래건수 `DLNG_CNT` · 할인비율 `DSCNT_RT` · 최종변경일시 `LAST_CHG_DT`
 
 ### A-4. 진단 예시 컬럼 (8줄 → 기대 표준화율 4/8 = 50%)
 
