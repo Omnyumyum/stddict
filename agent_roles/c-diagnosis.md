@@ -18,5 +18,5 @@
 
 ## 완료의 정의
 - stub 상태에서 화면 흐름과 레이아웃이 완성됨
-- Agent B의 validator가 main에 merge된 뒤 main을 받아와서 README 5-3의 4·5번 통과 (50% → 62.5%)
+- Agent B의 validator가 main에 merge된 뒤 main을 받아와서 README 5-3의 5·6번 통과 (50% → 62.5%)
 - AGENTS.md 6장의 완료 보고 형식으로 보고

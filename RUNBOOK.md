@@ -126,7 +126,7 @@ Antigravity Workspace에 폴더 4개를 추가한다(대화창은 1개만 유지
 
 ## Step 6. PR · 리뷰 · 배포 (13주차 Step 06~12) — 승인 지점 ②③
 
-- [ ] PR 순서: **b-terms → a-words → c-diagnosis** (C는 B의 실제 validator가 merge된 뒤 `git merge main`으로 받아와 4·5번을 다시 확인).
+- [ ] PR 순서: **b-terms → a-words → c-diagnosis** (C는 B의 실제 validator가 merge된 뒤 `git merge main`으로 받아와 5·6번을 다시 확인).
 - [ ] GitHub MCP 연결(Read → Review 권한만). 그다음:
   ```
   GitHub MCP로 stddict 저장소의 열린 PR과 Actions 상태를 조회하고,

@@ -8,7 +8,7 @@
 ## 할 일
 1. `feature/a-words`, `feature/b-terms`, `feature/c-diagnosis`를 내 브랜치에 merge해서 통합본을 만든다(로컬 검증용).
 2. `npm run lint`, `npx tsc --noEmit`, `npm run build`를 실행한다.
-3. `npm run dev`로 README 5-3의 1~8번을 브라우저에서 확인한다. 375px 화면도 확인한다.
+3. `npm run dev`로 README 5-3의 1~9번을 브라우저에서 확인한다. 375px 화면도 확인한다.
 4. 문제를 등급으로 분류해 `docs/qa-report.md`에 기록한다.
    - **Critical**: 기능이 동작하지 않거나, 빌드가 실패하거나, 보안 문제(스크립트 실행 등)
    - **Major**: README 요구사항과 다르거나, 기대 수치(50%, 62.5%)가 틀림
