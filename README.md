@@ -77,7 +77,7 @@ Multi-Agent 병렬 개발 때 파일 충돌이 없도록 **3개의 독립 모듈
 * **No-Backend & LocalStorage:** 백엔드 서버, DB, 외부 API는 쓰지 않습니다. 모든 데이터는 LocalStorage에 자동 저장되어 새로고침 후에도 유지됩니다.
   * 키: `stddict:words`, `stddict:terms`, `stddict:lastDiagnosis`, `stddict:version`
 * **초기 목업 데이터 내장:** 처음 실행했을 때 빈 화면이 보이지 않도록 샘플 데이터를 불러옵니다. **[샘플 데이터로 초기화]** 버튼도 둡니다.
-  * 표준단어 61개(그중 분류어 16개), 표준용어 25개, 진단 예시 컬럼 8줄. 데이터는 부록 A에 있습니다.
+  * 표준단어 61개(그중 분류어 16개), 금칙어 44개, 표준용어 25개, 진단 예시 컬럼 8줄. 데이터는 부록 A에 있습니다.
   * ※ 샘플 단어와 약어는 시연용으로 직접 만든 것이며, 실제 공공데이터 공통표준과 다를 수 있습니다.
 * **PC 우선 반응형 UI:** 표 중심 업무 도구라서 PC(1280px 이상)에 맞추되, 태블릿·모바일(375px 이상)에서도 표가 가로 스크롤되고 화면이 깨지지 않아야 합니다.
 * **기술 스택:** Next.js(App Router) + TypeScript + Tailwind CSS. CI(`ci.yml`)의 lint·tsc·build를 통과해야 합니다.
@@ -193,7 +193,7 @@ export function resetToSeed(): void;
 | 시작 | BGNG | Beginning | |
 | 종료 | END | End | |
 | 사업자 | BZMN | Business Man | |
-| 부서 | DEPT | Department | 팀 |
+| 부서 | DEPT | Department | |
 | 사원 | EMP | Employee | 직원 |
 | 계약 | CTRT | Contract | 약정 |
 | 청구 | DMND | Demand | |
