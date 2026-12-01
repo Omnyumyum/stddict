@@ -1,4 +1,5 @@
 import { TermBuilder } from '@/components/terms/TermBuilder';
+import { TermTable } from '@/components/terms/TermTable';
 
 export default function TermsPage() {
   return (
@@ -14,6 +15,7 @@ export default function TermsPage() {
       </div>
 
       <TermBuilder />
+      <TermTable />
     </div>
   );
 }
