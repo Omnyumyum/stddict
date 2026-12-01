@@ -18,7 +18,7 @@ README.md 5장 표의 "소유 파일"만 수정한다. 다른 에이전트의 �
 | 공유 파일 | 규칙 |
 | ----- | ----- |
 | `lib/types.ts` | Phase 1(foundation) 이후 **동결.** 바꿔야 하면 보고 → 사람 승인 후 Agent A만 수정 |
-| `lib/store.ts` | Agent A 소유. 다른 에이전트는 `useWords`, `useTerms`, `resetToSeed`만 import |
+| `lib/store.ts` | Agent A 소유. 다른 에이전트는 `useWords`, `useTerms`, `useLastDiagnosis`, `resetToSeed`만 import |
 | `lib/validator.ts` | Phase 1에서 시그니처만 맞춘 stub으로 생성(통과 결과를 반환). **이후에는 Agent B만 수정** |
 | `lib/seed.ts` | Agent A 소유. 데이터는 README 부록 A와 정확히 일치해야 한다 |
 
