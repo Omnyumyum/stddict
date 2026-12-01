@@ -240,7 +240,7 @@ export const SEED_WORDS: StdWord[] = [
     engName: 'Department',
     definition: '조직 안에서 업무를 나누어 맡는 단위',
     isClassWord: false,
-    forbidden: ['팀'],
+    forbidden: [],
   },
   {
     id: 'w-emp',
