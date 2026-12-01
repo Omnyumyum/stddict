@@ -1,27 +1,59 @@
 'use client';
 
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useMemo, useState } from 'react';
 import { useTerms, useWords } from '@/lib/store';
 import { DeleteWordDialog } from './DeleteWordDialog';
-import { PRIMARY_BUTTON_CLASS } from './Modal';
+import { PRIMARY_BUTTON_CLASS, SECONDARY_BUTTON_CLASS } from './Modal';
 import { WordFormModal, type WordFormValues } from './WordFormModal';
 import { WordsTable } from './WordsTable';
 
 type ModalState =
-  | { kind: 'add'; initialName: string }
+  | { kind: 'add'; initialName: string; fromQuery: boolean }
   | { kind: 'edit'; wordId: string }
   | { kind: 'delete'; wordId: string }
   | null;
+
+interface Notice {
+  text: string;
+  /** 진단 화면의 [사전에 추가]로 들어와 등록했을 때 다시 진단하러 가는 링크를 보여준다 */
+  showDiagnosisLink: boolean;
+}
+
+function readAddParam(value: string | null): string | null {
+  const trimmed = value?.trim() ?? '';
+  return trimmed === '' ? null : trimmed;
+}
 
 export function WordsScreen() {
   const { words, add, update, remove } = useWords();
   const { terms } = useTerms();
   const [query, setQuery] = useState('');
   const [classOnly, setClassOnly] = useState(false);
-  const [modal, setModal] = useState<ModalState>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  // ?add=<단어명>: 진단 화면에서 넘어오면 단어명이 채워진 등록 모달을 바로 연다.
+  const addParam = readAddParam(searchParams.get('add'));
+  const [seenAddParam, setSeenAddParam] = useState(addParam);
+  const [modal, setModal] = useState<ModalState>(
+    addParam ? { kind: 'add', initialName: addParam, fromQuery: true } : null
+  );
+  const [notice, setNotice] = useState<Notice | null>(null);
 
-  const closeModal = useCallback(() => setModal(null), []);
+  if (addParam !== seenAddParam) {
+    // 같은 화면에 머문 채 쿼리만 바뀐 경우에도 모달을 연다.
+    setSeenAddParam(addParam);
+    if (addParam) {
+      setModal({ kind: 'add', initialName: addParam, fromQuery: true });
+    }
+  }
+
+  const closeModal = useCallback(() => {
+    setModal(null);
+    // 새로고침할 때 모달이 다시 열리지 않도록 쿼리를 지운다.
+    if (addParam) router.replace('/words');
+  }, [addParam, router]);
 
   const editingWord =
     modal?.kind === 'edit'
@@ -40,17 +72,26 @@ export function WordsScreen() {
     // 표준용어가 쓰고 있는 단어는 어떤 경로로도 삭제하지 않는다.
     if (!deletingWord || deletingUsage.length > 0) return;
     remove(deletingWord.id);
-    setNotice(`'${deletingWord.name}' 단어를 삭제했습니다.`);
+    setNotice({
+      text: `'${deletingWord.name}' 단어를 삭제했습니다.`,
+      showDiagnosisLink: false,
+    });
     closeModal();
   };
 
   const handleSubmit = (values: WordFormValues) => {
     if (modal?.kind === 'edit') {
       update(modal.wordId, values);
-      setNotice(`'${values.name}' 단어를 수정했습니다.`);
+      setNotice({
+        text: `'${values.name}' 단어를 수정했습니다.`,
+        showDiagnosisLink: false,
+      });
     } else {
       add(values);
-      setNotice(`'${values.name}' 단어를 등록했습니다.`);
+      setNotice({
+        text: `'${values.name}' 단어를 등록했습니다.`,
+        showDiagnosisLink: modal?.kind === 'add' && modal.fromQuery,
+      });
     }
     closeModal();
   };
@@ -85,7 +126,9 @@ export function WordsScreen() {
         </div>
         <button
           type="button"
-          onClick={() => setModal({ kind: 'add', initialName: '' })}
+          onClick={() =>
+            setModal({ kind: 'add', initialName: '', fromQuery: false })
+          }
           className={`${PRIMARY_BUTTON_CLASS} shrink-0`}
         >
           단어 등록
@@ -104,9 +147,19 @@ export function WordsScreen() {
             >
               ✓
             </span>
-            <span className="break-all">{notice}</span>
+            <span className="break-all">
+              {notice.text}
+              {notice.showDiagnosisLink
+                ? ' 진단 화면에서 다시 진단하면 결과에 반영됩니다.'
+                : ''}
+            </span>
           </p>
           <div className="flex items-center gap-2 ml-auto">
+            {notice.showDiagnosisLink ? (
+              <Link href="/diagnosis" className={SECONDARY_BUTTON_CLASS}>
+                다시 진단
+              </Link>
+            ) : null}
             <button
               type="button"
               onClick={() => setNotice(null)}
@@ -176,6 +229,7 @@ export function WordsScreen() {
 
       {modal?.kind === 'add' ? (
         <WordFormModal
+          key={`add-${modal.initialName}`}
           initialName={modal.initialName}
           words={words}
           onSubmit={handleSubmit}
